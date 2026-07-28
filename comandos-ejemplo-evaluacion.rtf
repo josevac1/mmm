@@ -1,0 +1,56 @@
+{\rtf1\ansi\deff0{\fonttbl{\f0 Calibri;}}\fs24
+\pard\b Comandos usados en la aplicaci\'f3n de ejemplo\b0\par
+\pard Este documento resume los comandos que se usaron, qu\'e hace cada uno y qu\'e puede pasar si no se ejecuta correctamente.\par
+\par
+\pard\b 1. npm install\b0\par
+\pard Que hace: instala las dependencias definidas en package.json y genera o actualiza package-lock.json.\par
+\pard Si no se usa: la aplicaci\'f3n puede no tener las librer\'edas necesarias para ejecutar o probar el proyecto. En CI, npm ci puede fallar si no existe package-lock.json.\par
+\par
+\pard\b 2. npm test\b0\par
+\pard Que hace: ejecuta las pruebas autom\'e1ticas del proyecto con node --test.\par
+\pard Si no se usa: no confirmas que el c\'f3digo siga funcionando despu\'es de cambios. Se pueden subir errores sin detectarlos.\par
+\par
+\pard\b 3. npm start\b0\par
+\pard Que hace: arranca el servidor Node.js definido en server.js.\par
+\pard Si no se usa: no puedes verificar localmente que la aplicaci\'f3n levanta y responde en el puerto esperado.\par
+\par
+\pard\b 4. docker build -t web:1.0.0 .\b0\par
+\pard Que hace: construye una imagen Docker con el nombre web y la etiqueta 1.0.0 usando el Dockerfile del proyecto.\par
+\pard Si no se usa: Kubernetes no tendr\'e1 una imagen lista para desplegar y el contenedor no podr\'e1 arrancar.\par
+\par
+\pard\b 5. docker run -d --name holis2 -p 8080:8080 web:1.0.0\b0\par
+\pard Que hace: ejecuta la imagen en un contenedor en segundo plano, expone el puerto 8080 y le da un nombre.\par
+\pard Si no se usa: no pruebas la imagen antes de llevarla a Kubernetes. Pueden quedar fallos de arranque sin detectar.\par
+\par
+\pard\b 6. minikube start -p exam --driver=docker\b0\par
+\pard Que hace: crea o inicia un cluster local de Kubernetes llamado exam usando Docker como driver.\par
+\pard Si no se usa: kubectl no tendr\'e1 un cluster local disponible y los manifiestos no se podr\'e1n aplicar.\par
+\par
+\pard\b 7. minikube -p exam image load web:1.0.0\b0\par
+\pard Que hace: carga la imagen local en el entorno de Minikube para que Kubernetes la encuentre.\par
+\pard Si no se usa: aparece ImagePullBackOff o ErrImagePull porque el cluster intenta bajar una imagen que no existe en un registro accesible.\par
+\par
+\pard\b 8. kubectl apply -f .\\k8s\\ \b0\par
+\pard Que hace: aplica los manifiestos de Kubernetes del directorio k8s y crea o actualiza los recursos.\par
+\pard Si no se usa: el Deployment y el Service no se crean ni se actualizan en el cluster.\par
+\par
+\pard\b 9. kubectl get pods\b0\par
+\pard Que hace: muestra el estado de los pods del cluster.\par
+\pard Si no se usa: no puedes comprobar si los pods est\'e1n Running, Pending, ImagePullBackOff u otro estado.\par
+\par
+\pard\b 10. kubectl describe pod <nombre>\b0\par
+\pard Que hace: muestra detalles del pod y los eventos del error.\par
+\pard Si no se usa: cuesta mucho identificar por qu\'e fall\'f3 el pod. En este caso, ayud\'f3 a ver que el problema era la imagen.\par
+\par
+\pard\b 11. git push -u origin main\b0\par
+\pard Que hace: env\'eda tu rama main al repositorio remoto y deja configurado el upstream.\par
+\pard Si no se usa: tus cambios no llegan al repositorio remoto y GitHub Actions no puede ejecutarse sobre ese c\'f3digo.\par
+\par
+\pard\b 12. kubectl set image deployment/web-deployment web=...\b0\par
+\pard Que hace: actualiza la imagen usada por el Deployment sin reescribir todo el manifiesto.\par
+\pard Si no se usa: el Deployment puede seguir usando una versi\'f3n vieja de la imagen aunque ya hayas subido una nueva.\par
+\par
+\pard\b Recomendaci\'f3n pr\'e1ctica\b0\par
+\pard Para este proyecto, el flujo correcto es: probar con npm test, construir la imagen con Docker, cargarla en Minikube si es local, aplicar Kubernetes con kubectl y revisar los pods con kubectl get pods.\par
+\pard Si quieres, este archivo se puede abrir en Word y guardar despu\'e9s como PDF.\par
+}
